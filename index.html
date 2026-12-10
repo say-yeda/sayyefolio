@@ -269,6 +269,26 @@ h2.inview::after{transform:scaleX(1)}
 #to-top.show{opacity:1;transform:translateY(0) rotate(0)}
 #to-top:hover{background:var(--moss);transform:translateY(-3px)}
 
+/* PERCH / FOLLOW TOGGLE (daytime) + DAY PERCH BRANCH */
+#perch-toggle{position:fixed;right:18px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:inline-flex;align-items:center;gap:9px;background:rgba(15,42,30,.92);color:var(--cream);border:1.5px solid rgba(233,180,76,.65);border-radius:999px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:13.5px;box-shadow:0 12px 26px rgba(0,0,0,.3);backdrop-filter:blur(8px)}
+#perch-toggle:hover{background:var(--moss)}
+#perch-toggle .pt-icon{font-size:16px;line-height:1}
+body.night #perch-toggle{opacity:.35;pointer-events:none}
+#perch-branch{position:fixed;top:60px;right:4px;width:252px;z-index:54;pointer-events:none;opacity:0;transform:translateY(-18px);transition:opacity .9s ease,transform .9s ease;transform-origin:88% 20%;animation:branchSway 7s ease-in-out infinite alternate}
+body.perched:not(.night) #perch-branch{opacity:1;transform:translateY(0)}
+@media(max-width:820px){#perch-branch{width:188px;top:104px}}
+
+/* TRAIL STYLING for Experience */
+.trail{background:linear-gradient(180deg,rgba(223,240,216,.55),rgba(253,241,205,.35));border:1.5px dashed #b9cfa4;border-radius:24px;padding:30px 22px 12px 54px}
+.trail::before{left:31px}
+.trail .trail-progress{left:30px}
+.trail-stop{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--moss);background:#eaf4e2;border:1px solid #cfe0bd;padding:4px 10px;border-radius:999px;margin-bottom:7px}
+.tl-item .trail-note{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.35;color:var(--moss);margin:5px 0 0;max-width:640px}
+body.night .trail{background:rgba(10,31,48,.55);border-color:#2c4a5e}
+body.night .trail-stop{background:#16324a;border-color:#2c4a5e;color:var(--sage)}
+body.night .tl-item .trail-note{color:var(--sage)}
+@media(max-width:820px){.trail{padding:24px 14px 8px 46px}.trail::before{left:24px}.trail .trail-progress{left:23px}}
+
 /* DAY / NIGHT TOGGLE + NIGHT MODE */
 #daynight-toggle{position:fixed;left:18px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:inline-flex;align-items:center;gap:9px;background:rgba(15,42,30,.92);color:var(--cream);border:1.5px solid rgba(233,180,76,.65);border-radius:999px;padding:11px 16px;font-family:inherit;font-weight:800;font-size:13.5px;box-shadow:0 12px 26px rgba(0,0,0,.3);backdrop-filter:blur(8px)}
 #daynight-toggle:hover{background:var(--moss)}
@@ -328,7 +348,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
   .bird-label{font-size:9.5px;padding:1px 6px;top:-13px}
 }
 @media(prefers-reduced-motion:reduce){
-  .scroll-cue span,.firefly,.spore,.godrays .ray,.glow-orb,.dapple,.hero-bg,.hero-inner>*,.leaf-fall,.leaf-fall .sway,.work-card.pop,.moon,.night-orb,#night-branch,.bird.asleep .sleep-img,.bird.asleep .zzz{animation:none!important}
+  .scroll-cue span,.firefly,.spore,.godrays .ray,.glow-orb,.dapple,.hero-bg,.hero-inner>*,.leaf-fall,.leaf-fall .sway,.work-card.pop,.moon,.night-orb,#night-branch,#perch-branch,.bird.asleep .sleep-img,.bird.asleep .zzz{animation:none!important}
   .js-anim [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
   h2::after{transform:scaleX(1)!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -364,6 +384,23 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
   </svg>
 </div>
 
+<!-- DAY PERCH BRANCH: Pika & Rio sit here in Perch mode -->
+<div id="perch-branch" aria-hidden="true">
+  <svg viewBox="0 0 260 96" width="100%" height="auto" role="presentation">
+    <path d="M6 62 C 60 44, 150 34, 254 46" fill="none" stroke="#7a5230" stroke-width="8" stroke-linecap="round"/>
+    <path d="M70 50 C 84 34, 96 28, 112 24" fill="none" stroke="#7a5230" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M178 40 C 190 28, 202 24, 216 22" fill="none" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="112" cy="20" rx="11" ry="5.5" fill="#3c734e" transform="rotate(-18 112 20)"/>
+    <ellipse cx="128" cy="27" rx="9" ry="4.5" fill="#4c8a5e" transform="rotate(14 128 27)"/>
+    <ellipse cx="218" cy="17" rx="10" ry="5" fill="#3c734e" transform="rotate(-12 218 17)"/>
+    <ellipse cx="234" cy="25" rx="8" ry="4" fill="#4c8a5e" transform="rotate(18 234 25)"/>
+    <ellipse cx="42" cy="48" rx="9" ry="4.5" fill="#3c734e" transform="rotate(20 42 48)"/>
+    <circle cx="150" cy="30" r="3.2" fill="#e9b44c"/>
+    <circle cx="160" cy="36" r="2.4" fill="#e9b44c"/>
+    <circle cx="88" cy="34" r="2.6" fill="#e9b44c"/>
+  </svg>
+</div>
+
 <nav class="nav" aria-label="Portfolio">
   <span class="leafmark" aria-hidden="true">🦜</span>
   <a href="#about">About</a>
@@ -391,12 +428,12 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
     <div class="script">hello, it's</div>
     <h1 class="name">Sayyeda<br/><em>Ahmed</em></h1>
     <p class="tagline">Social Media &amp; Marketing Specialist in Dubai. I write the posts, reply to the comments, and actually read the analytics.</p>
-    <p class="hero-sub">Right now I'm a Digital Marketing Trainee at etisalat, in the Carrier &amp; Wholesale department. Before that I was at an agency, running socials for more brands than I can count on both hands. The full portfolio is linked further down.</p>
+    <p class="hero-sub">Right now I'm a Digital Marketing Trainee at etisalat. Before that I was at an agency, running socials for more brands than I can count on both hands. The full portfolio is linked further down.</p>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="#work">See the work</a>
       <a class="btn btn-ghost" href="https://canva.link/sayyefolio" target="_blank" rel="noopener">Full portfolio ↗</a>
     </div>
-    <div><span class="hero-hint">✦ Those two cockatiels following your cursor are mine — Pika and Rio. They work for millet. Tap anywhere to drop some.</span></div>
+    <div><span class="hero-hint">✦ Those two cockatiels following your cursor are mine — Pika and Rio. They work for millet. Tap anywhere to drop some — or perch them from the toggle at the bottom right if they are distracting you.</span></div>
   </div>
   <div class="scroll-cue">Scroll<span>⌄</span></div>
 </header>
@@ -406,7 +443,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
   <div class="wrap">
     <span class="kicker">About me</span>
     <h2>Hi, I'm <em>Sayye</em></h2>
-    <p class="lede">Communications and social media professional with First Class Honours in Business Management &amp; Marketing, and hands-on experience across agency and corporate environments.</p>
+    <p class="lede">I am Sayye — a social media and comms specialist in Dubai. First Class Honours in Business Management &amp; Marketing, agency-trained, now in-house. Brand voice and community management are my thing; making corporate comms sound human is the other thing.</p>
 
     <div class="about-grid">
       <div>
@@ -417,14 +454,14 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
           <div class="big" aria-hidden="true">🦜</div>
           <div>
             <h3>The flock — it's just two</h3>
-            <p>I have two cockatiels. <strong>Pika</strong> is the pearled one, about six, missing two toes on one foot and completely unbothered by it — she loves people and car rides. <strong>Rio</strong> has been with me since 2017 and would rather stay home, thanks. The two birds following you around this page are them.</p>
+            <p>I have two cockatiels. <strong>Pika</strong> is the pearled one, about six, missing two toes on one foot and completely unbothered by it — she loves people and car rides. <strong>Rio</strong> has been with me since 2017 and would rather stay home and sleep. The two birds following you around this page are them.</p>
           </div>
         </div>
       </div>
       <div class="about-copy">
-        <p>I'm <strong>Sayyeda Ahmed</strong>. I've managed community engagement and communications for <strong>15+ international and regional brand accounts</strong> across the UAE, UK and KSA, supported high-profile event activations, and delivered corporate and internal communications within a major telecom organisation.</p>
-        <p>I'm strong in <strong>brand tone, stakeholder coordination, audience engagement</strong>, and turning insights into clear communication strategy.</p>
-        <p>Right now I'm a <strong>Digital Marketing Trainee at etisalat</strong> in Dubai, in the Carrier &amp; Wholesale department. The role-by-role detail — newsletter, internal videos, CX initiatives, audits, the lot — is in the Experience section below.</p>
+        <p>I'm <strong>Sayyeda Ahmed</strong>. I've run community engagement and comms for <strong>15+ international and regional brand accounts</strong> across the UAE, UK and KSA, covered big event activations, and now do corporate and internal comms inside a major telecom.</p>
+        <p>What I'm good at: <strong>brand tone, keeping stakeholders in the loop, actually engaging audiences</strong> instead of just posting at them, and turning analytics into a clear next step.</p>
+        <p>Right now I'm a <strong>Digital Marketing Trainee at etisalat</strong> in Dubai. What that actually involves day to day is down in Experience — I kept it short, promise.</p>
         <div class="stats">
           <div class="stat"><b>First Class</b><span>BA (Hons) Business Management (Marketing) — Middlesex University Dubai, 2024</span></div>
           <div class="stat"><b>15+</b><span>brand accounts managed at TishTash Communications</span></div>
@@ -441,7 +478,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
   <div class="wrap">
     <span class="kicker">Selected work</span>
     <h2>Some of the <em>work</em></h2>
-    <p class="lede">The highlights are below. If you want everything, the full portfolio is on Canva — it's linked in the first card and again at the bottom of the page.</p>
+    <p class="lede">The highlights are below. If you want everything, the full portfolio is on Canva — it's in the portfolio card below and again at the bottom of the page.</p>
 
     <div class="filters" role="group" aria-label="Filter work">
       <button class="filter active" data-filter="all">All work</button>
@@ -455,32 +492,32 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
         <span class="tag">etisalat · Current</span>
         <h3>Carrier &amp; Wholesale Department</h3>
         <div class="role">Digital Marketing Trainee — Sep 2026 to Present</div>
-        <p>Corporate communications for the Carrier &amp; Wholesale department, including social media management for CX leadership, the internal newsletter, and internal videos for departmental communications and engagement.</p>
-        <ul><li>Internal newsletter content and drafting</li><li>Internal videos and intranet page review</li><li>Competitor analysis, digital audits and reports</li></ul>
+        <p>Corporate comms for the Carrier &amp; Wholesale department — social for CX leadership, the internal newsletter, and internal videos.</p>
+        <ul><li>Newsletter drafting &amp; internal videos</li><li>Intranet review &amp; feedback</li><li>Competitor analysis, audits &amp; reports</li></ul>
       </article>
 
       <article class="work-card gold" data-cat="b2b">
         <span class="tag">etisalat · Events &amp; CX</span>
         <h3>CX Initiatives &amp; Events</h3>
         <div class="role">Communications support — departmental events &amp; activations</div>
-        <p>Customer Experience initiatives from brainstorming through execution, plus event coverage and communications support for departmental events and activations — including coordinating with internal and external teams to source vendors and materials.</p>
-        <ul><li>CX initiatives aimed at stakeholder and client experience</li><li>Internal engagement and team-building initiatives</li><li>Feedback decks and reports with insights and recommendations</li></ul>
+        <p>CX initiatives from first brainstorm to execution, plus comms and coverage for department events — vendors, materials and logistics coordinated with internal and external teams.</p>
+        <ul><li>Better stakeholder &amp; client experience, by design</li><li>Internal engagement &amp; team-building</li><li>Feedback decks with insights &amp; next steps</li></ul>
       </article>
 
       <article class="work-card" data-cat="social">
         <span class="tag">TishTash · Agency</span>
         <h3>15+ Brands, One Voice Each</h3>
         <div class="role">Social Media Community Management Intern — Aug 2025 to Feb 2026</div>
-        <p>Community engagement and growth strategy across 15+ international and regional brand accounts (UAE, UK, KSA), working toward weekly follower growth targets of 5%+ per account — plus inbound inquiries and day-to-day community management across social DMs, in strict brand tone.</p>
+        <p>Community management for 15+ brands across the UAE, UK and KSA — DMs, comments and growth, in a different voice for every single account. The target was 5%+ follower growth a week, per account.</p>
         <div class="brands"><span>Peet's Coffee</span><span>Magnolia Bakery (UAE &amp; Kuwait)</span><span>Caffè Nero</span><span>Skin Laundry (UK, UAE &amp; KSA)</span><span>Valrhona</span><span>Shoexpress</span><span>Black Bunny</span></div>
-        <ul><li>Content strategy, caption writing and calendar-based scheduling</li><li>On-the-ground coverage for FACES brand events, the Kaya Clinic grand opening and ORBIP events</li></ul>
+        <ul><li>Captions, content strategy &amp; calendar scheduling</li><li>Event coverage: FACES, the Kaya Clinic grand opening, ORBIP</li></ul>
       </article>
 
       <article class="work-card" data-cat="social freelance">
         <span class="tag">Bookends · Freelance</span>
         <h3>Bookends Socials</h3>
         <div class="role">Freelance Social Media Manager — Jun to Aug 2026</div>
-        <p>Social media strategy and brand voice for Bookends — caption writing, trend spotting and content direction — plus community visibility through consistent planning, publishing and audience engagement.</p>
+        <p>I ran the Bookends socials end to end — strategy, brand voice, captions, trend spotting and content direction, plus the day-to-day posting and engagement.</p>
         <ul><li>UGC-style Reels, storytelling and interactive puzzle content</li><li>66.3% non-followers reached on one campaign</li><li>20k+ total views and 190+ high-intent actions, including bio link clicks and store address taps</li></ul>
       </article>
 
@@ -506,55 +543,49 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
 <!-- EXPERIENCE -->
 <section class="section" id="experience">
   <div class="wrap">
-    <span class="kicker">Experience</span>
-    <h2>Where I've <em>worked</em></h2>
-    <p class="lede">Newest first. The short version: agency chaos, a bit of freelance, now in-house at a telecom.</p>
+    <span class="kicker">Experience · The trail</span>
+    <h2>The trail <em>so far</em></h2>
+    <p class="lede">Six stops, newest first. I started with cold emails, did the agency thing, freelanced for a bit, and I am now in-house at etisalat. Short version only — the long version lives in the portfolio.</p>
 
     <div class="trail">
-      <div class="tl-item"><div class="tl-dot">🌱</div><div class="when">Sep 2026 — Present · Dubai, UAE</div><h3>Digital Marketing Trainee</h3><div class="org">Etisalat</div>
+      <div class="tl-item"><div class="tl-dot">🌱</div><span class="trail-stop">Stop 6 · Where I am now</span><div class="when">Sep 2026 — Present · Dubai, UAE</div><h3>Digital Marketing Trainee</h3><div class="org">Etisalat</div>
+        <p class="trail-note">The current clearing — in-house comms inside a big telecom.</p>
         <ul>
-          <li>Support corporate communications for the Carrier &amp; Wholesale department, including social media management for CX leadership.</li>
-          <li>Work on and draft content for the internal newsletter, supporting employee communications across the department.</li>
-          <li>Work on internal videos for departmental communications and engagement.</li>
-          <li>Review the intranet page and provide feedback for improvement.</li>
-          <li>Contribute to Customer Experience (CX) initiatives from brainstorming through execution, aimed at improving stakeholder and client experience.</li>
-          <li>Plan and execute internal engagement and team-building initiatives to improve employee satisfaction.</li>
-          <li>Coordinate with internal and external teams to source vendors, materials, and support for departmental events and marketing activations.</li>
-          <li>Provide event coverage and communications support for departmental events and activations.</li>
-          <li>Carry out competitor analysis and digital audits, and prepare reports and recommendations to support marketing and business performance tracking.</li>
-          <li>Create feedback decks and reports on events, campaigns, and overall marketing performance, with insights and recommendations.</li>
+          <li>Corporate comms for the Carrier &amp; Wholesale department: social for CX leadership, the internal newsletter, and internal videos.</li>
+          <li>CX initiatives and department events, brainstorm to execution — vendor sourcing, coverage, the lot.</li>
+          <li>Competitor analysis and digital audits, turned into feedback decks and reports with actual recommendations.</li>
         </ul></div>
-      <div class="tl-item"><div class="tl-dot">📚</div><div class="when">Jun 2026 — Aug 2026 · Dubai, UAE</div><h3>Freelance Social Media Manager</h3><div class="org">Bookends</div>
+      <div class="tl-item"><div class="tl-dot">📚</div><span class="trail-stop">Stop 5 · Freelance detour</span><div class="when">Jun 2026 — Aug 2026 · Dubai, UAE</div><h3>Freelance Social Media Manager</h3><div class="org">Bookends</div>
+        <p class="trail-note">A detour through a bookshop — small brand, so the socials were mine end to end.</p>
         <ul>
-          <li>Led social media strategy and brand voice, including caption writing, trend spotting, and content direction to keep communications timely and on-brand.</li>
-          <li>Built community visibility and digital presence through consistent planning, publishing, and audience engagement.</li>
-          <li>Drove new audience discovery through UGC-style Reels, storytelling, and interactive puzzle content, reaching 66.3% non-followers on one campaign and generating 20k+ total views and 190+ high-intent actions, including bio link clicks and store address taps.</li>
+          <li>Strategy and brand voice: captions, trend spotting, content direction.</li>
+          <li>UGC-style Reels, storytelling and puzzle content — one campaign reached 66.3% non-followers, with 20k+ views and 190+ high-intent actions like bio link clicks and store address taps.</li>
         </ul></div>
-      <div class="tl-item"><div class="tl-dot">🌸</div><div class="when">Aug 2025 — Feb 2026 · Dubai, UAE</div><h3>Social Media Community Management Intern</h3><div class="org">TishTash Communications</div>
+      <div class="tl-item"><div class="tl-dot">🌸</div><span class="trail-stop">Stop 4 · Agency life</span><div class="when">Aug 2025 — Feb 2026 · Dubai, UAE</div><h3>Social Media Community Management Intern</h3><div class="org">TishTash Communications</div>
+        <p class="trail-note">Agency life — fifteen-plus brands, fifteen different voices, and do not mix them up.</p>
         <ul>
-          <li>Managed community engagement and growth strategy across 15+ international and regional brand accounts (UAE, UK, KSA), working toward weekly follower growth targets of 5%+ per account.</li>
-          <li>Handled inbound customer inquiries and day-to-day community management across social DMs and multi-platform messaging, maintaining strict brand tone and response consistency.</li>
-          <li>Supported content strategy and caption writing across client portfolios, and scheduled and published content according to structured, campaign-focused content calendars.</li>
-          <li>Coordinated on-the-ground social media coverage and digital support for major event activations, including FACES brand events, the Kaya Clinic grand opening, and ORBIP events.</li>
-          <li>Supported multi-channel campaign rollouts, contributing to planning, asset organisation, and on-site assistance for campaign activations.</li>
-          <li>Maintained brand performance and audience retention for top-tier accounts including Peet's Coffee, Magnolia Bakery (UAE &amp; Kuwait), Caffè Nero, Skin Laundry (UK, UAE &amp; KSA), Valrhona, Shoexpress, and Black Bunny.</li>
+          <li>Community management across 15+ accounts (UAE, UK, KSA), working to 5%+ weekly follower growth per account.</li>
+          <li>DMs and inquiries answered in strict brand tone, plus captions, content calendars and scheduling.</li>
+          <li>On-the-ground event coverage: FACES brand events, the Kaya Clinic grand opening, ORBIP.</li>
+          <li>Accounts included Peet's Coffee, Magnolia Bakery (UAE &amp; Kuwait), Caffè Nero, Skin Laundry, Valrhona, Shoexpress and Black Bunny.</li>
         </ul></div>
-      <div class="tl-item"><div class="tl-dot">🔍</div><div class="when">Jun 2025 — Aug 2025 · Dubai, UAE</div><h3>Digital Marketing Intern</h3><div class="org">Green Planet Industries (VVF Group)</div>
+      <div class="tl-item"><div class="tl-dot">🔍</div><span class="trail-stop">Stop 3 · The strategy stop</span><div class="when">Jun 2025 — Aug 2025 · Dubai, UAE</div><h3>Digital Marketing Intern</h3><div class="org">Green Planet Industries (VVF Group)</div>
+        <p class="trail-note">Audits, benchmarks, and a deck in front of the execs.</p>
         <ul>
-          <li>Presented a strategic digital marketing recommendations deck to corporate executives, proposing data-backed initiatives to reform brand strategy and improve channel performance.</li>
-          <li>Conducted a digital audit of the corporation's owned digital and social channels to identify optimisation and growth opportunities.</li>
-          <li>Analysed competitor positioning, audience reach, and digital footprints in the personal care manufacturing sector to benchmark brand initiatives.</li>
+          <li>Audited the company's owned social and digital channels to find the gaps and the growth opportunities.</li>
+          <li>Benchmarked competitors in personal care manufacturing, then presented a data-backed recommendations deck to corporate executives.</li>
         </ul></div>
-      <div class="tl-item"><div class="tl-dot">📣</div><div class="when">Sep 2024 — Dec 2024 · Dubai, UAE</div><h3>Marketing Executive Intern</h3><div class="org">Tally Solutions (assigned to UHS Enterprises)</div>
+      <div class="tl-item"><div class="tl-dot">📣</div><span class="trail-stop">Stop 2 · B2B territory</span><div class="when">Sep 2024 — Dec 2024 · Dubai, UAE</div><h3>Marketing Executive Intern</h3><div class="org">Tally Solutions (assigned to UHS Enterprises)</div>
+        <p class="trail-note">Marketing accounting software to small businesses — different world, same rules.</p>
         <ul>
-          <li>Developed and executed a three-month digital communications plan to build brand awareness and drive B2B lead generation.</li>
-          <li>Deployed localised campaigns targeting and engaging small and medium-sized enterprises (SMEs).</li>
-          <li>Conducted market research to identify high-potential audience segments and monitored campaign performance to drive optimisation.</li>
+          <li>Built and ran a three-month digital comms plan for brand awareness and B2B lead generation.</li>
+          <li>Localised campaigns aimed at SMEs, with performance tracked and tweaked as we went.</li>
         </ul></div>
-      <div class="tl-item"><div class="tl-dot">🌰</div><div class="when">May 2023 — Jul 2023 · Dubai, UAE</div><h3>Sales &amp; Marketing Intern</h3><div class="org">Stream Advertising</div>
+      <div class="tl-item"><div class="tl-dot">🌰</div><span class="trail-stop">Stop 1 · The trailhead</span><div class="when">May 2023 — Jul 2023 · Dubai, UAE</div><h3>Sales &amp; Marketing Intern</h3><div class="org">Stream Advertising</div>
+        <p class="trail-note">Where the trail started — and where I learned how agencies actually win clients.</p>
         <ul>
-          <li>Designed and ran targeted cold email outreach campaigns to acquire new business prospects and nurture leads.</li>
-          <li>Assisted corporate account teams with client relationship building, proposal preparation, and brand engagement.</li>
+          <li>Designed and ran cold email outreach to bring in new business and nurture leads.</li>
+          <li>Helped the account teams with proposals and client relationships.</li>
         </ul></div>
     </div>
   </div>
@@ -565,6 +596,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
   <div class="wrap">
     <span class="kicker">Skills &amp; tools</span>
     <h2>What I can <em>actually do</em></h2>
+    <p class="lede">The short list — what I actually use day to day, not every tool I have ever opened once.</p>
     <div class="skill-groups">
       <div class="skill-group"><div class="icon">🌿</div><h3>Communications &amp; PR</h3><div class="chips"><span>Corporate Communications</span><span>Brand Communication</span><span>Internal Communications</span><span>Copywriting</span><span>Event Coverage</span><span>Stakeholder Coordination</span></div></div>
       <div class="skill-group"><div class="icon">🪶</div><h3>Social Media</h3><div class="chips"><span>Social Media Management</span><span>Community Management &amp; Engagement</span><span>Content Calendars</span><span>Audience Growth</span><span>Performance Tracking</span></div></div>
@@ -581,7 +613,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
 <!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="wrap">
-    <div class="script">that's the tour</div>
+    <div class="script">end of the trail, for now</div>
     <h2>Say <em>hello</em></h2>
     <p class="lede" style="margin:0 auto">I'm looking for a full-time marketing, comms, brand or CX role in Dubai. Freelance for a small brand? Also open to it. Email is the surest way to reach me, LinkedIn works too — or look at the portfolio first.</p>
     <div class="contact-links">
@@ -596,7 +628,7 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
 <footer>
   <b>Sayyeda Ahmed</b> — Social Media &amp; Marketing Specialist, Dubai<br/>
   <a href="mailto:sayyedanima03@gmail.com" style="color:var(--gold);font-weight:700">sayyedanima03@gmail.com</a> · <a href="https://www.linkedin.com/in/sayyeda-a-128327243/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">LinkedIn ↗</a><br/>
-  The two cockatiels following you around are Pika &amp; Rio. They live here now. 🦜
+  The two cockatiels on this page are Pika &amp; Rio. They live here now. 🦜
 </footer>
 
 <button id="music-toggle" type="button" aria-pressed="false" aria-label="Toggle music — soothing forest sounds by day, a cute night lullaby after dark">
@@ -608,6 +640,11 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
 <button id="daynight-toggle" type="button" aria-pressed="false" aria-label="Toggle night mode — at night Pika and Rio sleep on a branch">
   <span class="dn-icon" aria-hidden="true">🌙</span>
   <span class="dn-label">Night</span>
+</button>
+
+<button id="perch-toggle" type="button" aria-pressed="false" aria-label="Toggle bird behaviour in the daytime — perch Pika and Rio on a branch, or let them follow your cursor">
+  <span class="pt-icon" aria-hidden="true">🪶</span>
+  <span class="pt-label">Birds: Follow</span>
 </button>
 
 <button id="to-top" type="button" aria-label="Back to top" title="Back to top">🌿</button>
@@ -758,6 +795,8 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
 
   var nightMode=false;
   var branchEl=document.getElementById('night-branch');
+  var perchMode=false;
+  var perchBranchEl=document.getElementById('perch-branch');
 
   var t=0;
   function tick(){
@@ -790,6 +829,19 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
         gy+=Math.cos(t*0.9+b.phase)*1.2;
         b.face = i===0 ? 1 : -1; /* face each other while they sleep */
       }
+      else if(perchMode && perchBranchEl){
+        /* perched for the day: glide to the day branch and sit there, awake,
+           feet on the branch, facing each other, with only a tiny idle sway */
+        var pr=perchBranchEl.getBoundingClientRect();
+        gx=pr.left+pr.width*(i===0?0.35:0.66);
+        var fImg=b.el.querySelector('.fly-img');
+        var fH=fImg?fImg.offsetHeight:100;
+        var prY=pr.top+pr.height*(i===0?0.50:0.44);
+        gy=prY-(0.86-0.5)*fH;
+        gx+=Math.sin(t*0.8+b.phase)*1.2;
+        gy+=Math.cos(t*0.8+b.phase)*1;
+        b.face = i===0 ? 1 : -1;
+      }
       var dx=gx-b.x, dy=gy-b.y;
       b.vx+=dx*b.speed*0.12; b.vy+=dy*b.speed*0.12;
       b.vx*=0.86; b.vy*=0.86;
@@ -803,11 +855,11 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
       } else if(b.el.classList.contains('asleep')){
         b.el.classList.remove('asleep');
       }
-      var bobY = (reduce||nightMode)?0:Math.sin(t*6+b.phase)*4;
-      var tilt = reduce?0:Math.max(-11,Math.min(11,b.vy*1.5))*(nightMode?0.15:1);
+      var bobY = (reduce||nightMode||perchMode)?0:Math.sin(t*6+b.phase)*4;
+      var tilt = reduce?0:Math.max(-11,Math.min(11,b.vy*1.5))*((nightMode||perchMode)?0.15:1);
       b.el.style.transform='translate('+(b.x-b.el.offsetWidth/2)+'px,'+(b.y-b.el.offsetHeight/2+bobY)+'px) scaleX('+b.face+') rotate('+tilt+'deg)';
       /* golden sparkle trail when a bird darts */
-      if(!reduce && !nightMode && Math.abs(b.vx)+Math.abs(b.vy)>7 && Math.random()<0.35){
+      if(!reduce && !nightMode && !perchMode && Math.abs(b.vx)+Math.abs(b.vy)>7 && Math.random()<0.35){
         var spk=document.createElement('div'); spk.className='bird-sparkle';
         var ssz=5+Math.random()*8;
         spk.style.width=ssz+'px'; spk.style.height=ssz+'px';
@@ -839,6 +891,23 @@ body.night .contact-links .btn-ghost{color:var(--cream)!important;border-color:r
          back in the day it melts back into the forest music on its own */
       if(nightMode) startMusic();
       else if(musicOn) setMusicLabel();
+    });
+  }
+
+  /* Perch / follow toggle — daytime only. Perch: Pika & Rio sit on the day
+     branch. Follow: they go back to trailing the cursor. Night mode wins
+     while it is on (they are asleep), and the choice returns at sunrise. */
+  var perchBtn=document.getElementById('perch-toggle');
+  if(perchBtn){
+    perchBtn.addEventListener('click',function(){
+      if(nightMode) return;
+      perchMode=!perchMode;
+      document.body.classList.toggle('perched',perchMode);
+      perchBtn.setAttribute('aria-pressed',perchMode?'true':'false');
+      var pl=perchBtn.querySelector('.pt-label');
+      if(pl) pl.textContent=perchMode?'Birds: Perched':'Birds: Follow';
+      var pi=perchBtn.querySelector('.pt-icon');
+      if(pi) pi.textContent=perchMode?'🌿':'🪶';
     });
   }
 
